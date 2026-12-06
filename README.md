@@ -1,12 +1,6 @@
-# Let the Commits Do the Talking: A Lean 4 Proof That e/acc "Infinite Abundance" Kills Capitalism and VC Compass Surveys Prove Nothing
+# geeks fix capitalism: dismantle from within
 
-I took Paradigm's political compass quiz (`paradigm.xyz/compass`) and landed in the bright green center hexagon: **Optimist / Accelerationist / Evolutionist**.
-
-*"AI will transform the world, likely for the better. Speed up, and work with other countries. Keep AI open to everyone, and welcome a post-human future."*
-
-Right underneath that slogan, the card lists **Elon Musk, Beff Jezos, Ray Kurzweil, Richard Sutton, and Alex Tabarrok** in the exact same box.
-
-What value is in a survey, though? Putting closed-platform billionaires, e/acc meme brands, and open-science researchers inside the same green hexagon tells you everything wrong with modern e/acc. It is a cosplay aesthetic trying to weld four incompatible claims into a single VC-friendly identity: (1) universal technological abundance, (2) open-to-everyone AI, (3) Darwinian post-human evolution, and (4) venture-backed capitalism.
+Silicon Valley loves pitching "infinite abundance": autonomous labor, zero-marginal-cost software, unbounded compute, and frictionless resource allocation. Modern **e/acc** packages that pitch as hyper-capitalism, welding four mutually incompatible claims into one aesthetic: (1) universal technological abundance, (2) open-to-everyone AI, (3) Darwinian post-human evolution, and (4) venture-backed capitalism.
 
 I stopped arguing about vibes and checked the math in Lean 4 ([`Abundance.lean`](./Abundance.lean), Lean 4.36.0 core, 25 headline theorems, zero external dependencies, zero `sorry`, zero custom axioms). The result is a hilarious techbro self-own: taken literally, "infinite abundance" in labor, compute, and resource allocation is a mathematical rejection of capitalism. Taken the way Silicon Valley actually builds it, it kills competitive capitalism from the opposite direction and leaves pure rentier feudalism wearing a green accelerationist sticker.
 
@@ -24,7 +18,7 @@ All 25 `#print axioms` checks at the bottom of [`Abundance.lean`](./Abundance.le
 
 ## 1. The Joke Inside "Infinite Abundance" (`Abundance.lean`, Parts I and II)
 
-Silicon Valley loves pitching "infinite abundance": autonomous labor, zero-marginal-cost software, unbounded compute, and frictionless resource allocation. Founders sell that story to VCs as hyper-capitalism. Mathematically, it is capitalism's suicide note.
+Founders sell autonomous labor, zero-marginal-cost software, and unbounded compute to VCs as hyper-capitalism. Mathematically, it is capitalism's suicide note.
 
 In [`Abundance.lean`](./Abundance.lean), I model an exchange economy (`Economy m n`) with `m` agents, `n` goods, non-negative physical productive capacity $S_i \ge 0$, agent satiation bundles $d_{a,i} \ge 0$, and aggregate satiation demand $D_i = \sum_a d_{a,i}$. A `CompetitiveEquilibrium` has non-negative prices $p_i \ge 0$, feasible allocations $x_{a,i} \le d_{a,i}$ ($\sum_a x_{a,i} \le S_i$), and standard Arrow-Debreu / Walrasian complementary slackness:
 
@@ -60,14 +54,14 @@ That is the honest mathematical verdict on e/acc: Door 1 kills capitalism via ze
 
 ## 3. Why Surveys Are Worthless and Only Commits Count (`Abundance.lean`, Part V)
 
-Go back to `paradigm.xyz/compass`. Why can a closed, operator-controlled, rent-extracting platform click the exact same "Optimist / Accelerationist / Evolutionist" answers as an open-weights engineer?
+That gap between abundance rhetoric and rentier reality is why ideological surveys are noise. Take Paradigm's political compass quiz (`paradigm.xyz/compass`): I took it and landed on the bright green center hexagon, **Optimist / Accelerationist / Evolutionist** (*"Keep AI open to everyone, and welcome a post-human future"*), right alongside **Elon Musk, Beff Jezos, Ray Kurzweil, Richard Sutton, and Alex Tabarrok** in the exact same box. What value is in a survey when closed-platform operators, e/acc meme brands, and open-research engineers all collapse onto the same tile?
 
 In [`Abundance.lean`](./Abundance.lean), I formalize `ClaimedEvolutionSystem` with two auditable architecture flags (`operatorHoldsKey` and `founderCollectsRent`) plus an unconstrained `surveyTag`:
 
 - **`puppet_not_sovereign`:** If an operator holds the keys or a founder collects the rent, the system is a `PuppetSystem` and provably NOT a `SovereignOpenSystem`.
 - **`survey_non_identifiability` (zero axioms, pure Lean kernel):** For ANY survey label `tag`, there exist both a `SovereignOpenSystem` and a `PuppetSystem` producing the exact same `surveyTag`.
 
-A survey has zero separating power. Commits do. So instead of framing a Paradigm screenshot, here is what I actually shipped across three repos (third wave pending on `qwencoin`, with the models already live on Hugging Face):
+A survey has zero separating power. Commits do. So instead of framing a compass screenshot, here is what I actually shipped across three repos (third wave pending on `qwencoin`, with the models already live on Hugging Face):
 
 1. **[staccDOTsol/birth-image-runtime](https://github.com/staccDOTsol/birth-image-runtime) (`45daa7f`, 2026-12-01) and [staccDOTsol/birth-image-agent](https://github.com/staccDOTsol/birth-image-agent) (`315ce53`, 2026-12-01):**
    - If you actually claim to be an "Evolutionist," write down a falsifiable hard requirement: one TEE-born `gen2` or deeper agent earning its own inference, levy, and lease while holding keys no operator can reach. A `gen2+` wallet the founder can open is not `gen2+`; it is a puppet.
